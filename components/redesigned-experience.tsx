@@ -31,7 +31,7 @@ import {
 const experiences = [
   {
     id: "intern",
-    title: "SDE & AI Intern",
+    title: "AI Solutions Engineer",
     company: "BDA Technologies",
     location: "Remote, India",
     period: "September 2026 - Present",
