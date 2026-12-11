@@ -210,9 +210,9 @@ export default function RedesignedExperience() {
 
 
   return (
-    <SectionContainer id="experience" className="bg-gradient-to-b from-background/95 to-background">
+    <SectionContainer id="experience" className="pt-10 md:pt-12">
       <SectionHeader
-        title="Professional Journey"
+        title="Experience"
       />
 
       <ScrollReveal>
@@ -223,10 +223,8 @@ export default function RedesignedExperience() {
         >
           <FilterTabs
             tabs={experienceTabs}
-            value={experienceType}
-            layoutId="experience-active-tab"
             ariaLabel="Filter experience by type"
-            className="mb-8"
+            className="mb-4"
           />
 
           <div className="space-y-6">
@@ -245,12 +243,12 @@ export default function RedesignedExperience() {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
                     <Card
-                      className="overflow-hidden bg-card/80 backdrop-blur-sm border-border/50 shadow-md hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:border-primary/20"
+                      className="overflow-hidden"
                     >
                       <CardContent className="p-0 bg-card/50">
                         <div
                           className={cn(
-                            "p-4 sm:p-6 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                            "p-4 sm:p-6 cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                             expandedExperience === experience.id ? "pb-3" : "",
                           )}
                           role="button"
@@ -368,8 +366,8 @@ export default function RedesignedExperience() {
 
                                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
                                       {experience.metrics.map((metric, i) => (
-                                        <div key={i} className="bg-muted/30 backdrop-blur-sm rounded-lg p-3 text-center border border-border/20">
-                                          <div className="text-xl sm:text-2xl font-bold">{metric.value}</div>
+                                        <div key={i} className="bg-muted rounded-lg p-3 text-center border border-border">
+                                          <div className="text-xl sm:text-2xl font-medium tabular-nums">{metric.value}</div>
                                           <div className="text-xs sm:text-sm text-muted-foreground">{metric.label}</div>
                                         </div>
                                       ))}

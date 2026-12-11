@@ -1,11 +1,9 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { SectionContainer, SectionHeader } from "@/components/ui/section-container"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import FloatingNav from "@/components/floating-nav"
 
 interface ReadingItem {
   id: string
@@ -71,100 +69,48 @@ const readingList: ReadingItem[] = [
   }
 ]
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.15
-    }
-  }
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5
-    }
-  }
-}
-
 export default function ReadingListPage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background pt-16 text-foreground">
-      <FloatingNav />
       <SectionContainer id="reading-list" className="py-10 sm:py-14 md:py-20">
-        {/* Header Section */}
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <SectionHeader
-            title="Reading List"
-            align="left"
-            titleClassName="tracking-tight text-3xl sm:text-4xl lg:text-5xl"
-            subtitleClassName="max-w-3xl text-sm sm:text-base md:text-lg"
-          />
-        </motion.div>
+        <SectionHeader title="Reading list" />
 
-        {/* Books Grid */}
-        <motion.div
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10 xl:gap-12"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {readingList.map((book, index) => (
-            <motion.div key={book.id} variants={itemVariants} className="mx-auto w-full max-w-[22rem] sm:max-w-none">
-              <Card className="group h-full overflow-hidden bg-card/80 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg">
-                <div className="p-3 pb-0 sm:p-4 sm:pb-0">
-                  <AspectRatio ratio={3 / 4}>
-                    <Image
-                      src={book.coverImage}
-                      alt={`${book.title} cover`}
-                      fill
-                      loading={index < 3 ? "eager" : "lazy"}
-                      sizes="(max-width: 640px) 22rem, (max-width: 1024px) 50vw, 33vw"
-                      className="h-full w-full rounded-lg object-cover shadow-sm transition-transform duration-700 group-hover:scale-[1.03] md:rounded-xl"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement
-                        target.src = `https://via.placeholder.com/300x400/6B7280/ffffff?text=${encodeURIComponent(book.title)}`
-                      }}
-                    />
-                    <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-transparent via-transparent to-black/0 transition-colors group-hover:to-black/10 md:rounded-xl" />
-                  </AspectRatio>
+            <Card key={book.id} className="mx-auto w-full max-w-sm overflow-hidden sm:max-w-none">
+              <div className="p-3 pb-0 sm:p-4 sm:pb-0">
+                <AspectRatio ratio={3 / 4} className="overflow-hidden rounded-lg bg-muted">
+                  <Image
+                    src={book.coverImage}
+                    alt={`${book.title} cover`}
+                    fill
+                    loading={index < 3 ? "eager" : "lazy"}
+                    sizes="(max-width: 640px) 22rem, (max-width: 1024px) 50vw, 33vw"
+                    className="h-full w-full rounded-lg object-contain"
+                    onError={(event) => { event.currentTarget.hidden = true }}
+                  />
+                </AspectRatio>
+              </div>
+              <CardContent className="px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5">
+                <div className="space-y-2">
+                  <h3 className="break-words text-base font-medium leading-snug sm:text-lg md:text-xl">
+                    {book.title}
+                  </h3>
+                  <p className="break-words text-sm text-muted-foreground md:text-base">by {book.author}</p>
                 </div>
-                <CardContent className="px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5">
-                  <div className="space-y-2">
-                    <h3 className="break-words text-base font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary sm:text-lg md:text-xl">
-                      {book.title}
-                    </h3>
-                    <p className="break-words text-sm text-muted-foreground md:text-base">by {book.author}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+              </CardContent>
+            </Card>
           ))}
-        </motion.div>
+        </div>
 
         {/* Footer Note */}
-        <motion.div
-          className="mt-12 text-center sm:mt-16 md:mt-20"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <p className="mx-auto max-w-2xl text-sm font-light leading-relaxed text-muted-foreground/70">
+        <div className="mt-12">
+          <p className="max-w-2xl text-sm leading-relaxed text-secondary-text">
             This collection represents books that have shaped my perspective on design, technology, and creativity.
             Each title offers unique insights that continue to influence my work and thinking.
           </p>
-        </motion.div>
+        </div>
       </SectionContainer>
     </div>
   )
-} 
+}

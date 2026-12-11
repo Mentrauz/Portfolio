@@ -65,7 +65,7 @@ export default async function GitHubActivity() {
     <ScrollReveal>
       <Card
         id="github-activity"
-        className="mt-6 overflow-hidden bg-card/80 backdrop-blur-sm border border-border/50 shadow-md"
+        className="mt-6 overflow-hidden"
       >
         <CardContent className="p-6 bg-card/50">
           <div className="mb-6 flex items-center justify-between gap-4">
@@ -102,7 +102,7 @@ export default async function GitHubActivity() {
               {stats.map((stat) => (
                 <div key={stat.label} className="px-3 first:pl-0 last:pr-0 xl:px-0 xl:py-3 xl:first:pt-0 xl:last:pb-0">
                   <dt className="text-[11px] sm:text-xs text-muted-foreground">{stat.label}</dt>
-                  <dd className="mt-1 text-lg sm:text-2xl font-bold tabular-nums text-foreground">{stat.value}</dd>
+                  <dd className="mt-1 text-lg sm:text-2xl font-medium tabular-nums text-foreground">{stat.value}</dd>
                 </div>
               ))}
             </dl>

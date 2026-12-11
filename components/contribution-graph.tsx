@@ -5,12 +5,12 @@ import { createPortal } from "react-dom"
 import type { ContributionDay } from "@/lib/github-contributions"
 import { cn } from "@/lib/utils"
 
-// Shades of the active theme's primary colour, so the graph follows the theme switcher
+// Neutral steps keep the accent available for the most active days.
 const levelClasses: Record<ContributionDay["level"], string> = {
-  0: "bg-muted/60",
-  1: "bg-primary/25",
-  2: "bg-primary/50",
-  3: "bg-primary/75",
+  0: "bg-muted",
+  1: "bg-muted-foreground/25",
+  2: "bg-muted-foreground/45",
+  3: "bg-muted-foreground/70",
   4: "bg-primary",
 }
 
@@ -91,7 +91,7 @@ export function ContributionGraph({ weeks, months, total }: ContributionGraphPro
           {months.map((month) => (
             <span
               key={month.column}
-              className="whitespace-nowrap pb-1 font-mono text-[10px] leading-none text-muted-foreground"
+              className="whitespace-nowrap pb-1 font-mono text-[11px] leading-none text-muted-foreground"
               style={{ gridRow: 1, gridColumn: `${month.column + 2} / span 3` }}
             >
               {month.name}
@@ -101,7 +101,7 @@ export function ContributionGraph({ weeks, months, total }: ContributionGraphPro
           {weekdayLabels.map((label) => (
             <span
               key={label.name}
-              className="self-center pr-2 font-mono text-[10px] leading-none text-muted-foreground"
+              className="self-center pr-2 font-mono text-[11px] leading-none text-muted-foreground"
               style={{ gridRow: label.row + 2, gridColumn: 1 }}
             >
               {label.name}
@@ -128,7 +128,7 @@ export function ContributionGraph({ weeks, months, total }: ContributionGraphPro
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-end gap-1 font-mono text-[10px] text-muted-foreground" aria-hidden="true">
+      <div className="mt-3 flex items-center justify-end gap-1 font-mono text-[11px] text-muted-foreground" aria-hidden="true">
         <span className="mr-1">Less</span>
         {([0, 1, 2, 3, 4] as const).map((level) => (
           <span key={level} className={cn("h-2.5 w-2.5 rounded-[2px]", levelClasses[level])} />

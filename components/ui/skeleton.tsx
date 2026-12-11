@@ -18,15 +18,15 @@ export function Skeleton({
   const renderSkeleton = () => {
     switch (variant) {
       case "card":
-        return <div className={cn("rounded-lg bg-muted/60 animate-pulse", className)} {...props} />
+        return <div className={cn("rounded-lg bg-muted/60", className)} {...props} />
       case "text":
-        return <div className={cn("h-4 w-full rounded-md bg-muted/60 animate-pulse", className)} {...props} />
+        return <div className={cn("h-4 w-full rounded-md bg-muted/60", className)} {...props} />
       case "circular":
-        return <div className={cn("rounded-full bg-muted/60 animate-pulse", className)} {...props} />
+        return <div className={cn("rounded-full bg-muted/60", className)} {...props} />
       case "rectangular":
-        return <div className={cn("rounded-md bg-muted/60 animate-pulse", className)} {...props} />
+        return <div className={cn("rounded-md bg-muted/60", className)} {...props} />
       default:
-        return <div className={cn("h-5 w-full rounded-md bg-muted/60 animate-pulse", className)} {...props} />
+        return <div className={cn("h-5 w-full rounded-md bg-muted/60", className)} {...props} />
     }
   }
 

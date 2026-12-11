@@ -162,27 +162,27 @@ export default function RedesignedSkills() {
   const skills = tabs.find((tab) => tab.id === activeTab)?.skills ?? []
 
   return (
-    <SectionContainer id="skills" className="bg-gradient-to-b from-background to-background/95">
+    <SectionContainer id="skills" className="pb-10 md:pb-12">
       <SectionHeader
         title="Tech Stack"
       />
 
       <ScrollReveal>
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="mx-auto w-full max-w-5xl">
-            <FilterTabs tabs={tabs} value={activeTab} layoutId="skills-active-tab" ariaLabel="Filter skills by category" />
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <FilterTabs tabs={tabs} ariaLabel="Filter skills by category" />
 
-            <TabsContent value={activeTab} className="mt-6">
-              <motion.ul layout className="flex flex-wrap gap-2.5 sm:gap-3">
+            <TabsContent value={activeTab} className="mt-4">
+              <motion.ul layout className="flex flex-wrap gap-2 sm:gap-3">
                 <AnimatePresence mode="popLayout" initial={false}>
                   {skills.map((skill) => (
                     <motion.li
                       key={skill.name}
                       layout
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.2 }}
-                      className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 font-mono text-sm text-card-foreground transition-colors hover:border-primary/50 hover:bg-muted/40"
+                      className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm text-card-foreground transition-colors hover:border-primary/50 hover:bg-muted/40"
                     >
                       <SkillIcon skill={skill} />
                       {skill.name}
@@ -194,9 +194,9 @@ export default function RedesignedSkills() {
           </Tabs>
       </ScrollReveal>
 
-      <div className="mt-12 text-center">
+      <div className="mt-8">
         <ScrollReveal>
-          <p className="text-muted-foreground">
+          <p className="text-secondary-text">
             The tools I use across professional work, research and personal projects.
             <br />
             I&apos;m always learning, especially around AI, machine learning and DevOps.

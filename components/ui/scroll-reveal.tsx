@@ -3,7 +3,7 @@
 import type React from "react"
 
 import { useRef, useEffect, useState, memo } from "react"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { useIsClient } from "@/hooks/use-is-client"
 
@@ -29,10 +29,11 @@ export const ScrollReveal = memo(function ScrollReveal({
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const isClient = useIsClient()
+  const reducedMotion = useReducedMotion()
 
   // Only run on client-side
   useEffect(() => {
-    if (!isClient || !ref.current) return
+    if (!isClient || reducedMotion || !ref.current) return
     const element = ref.current
 
     let observer: IntersectionObserver | null = null
@@ -62,14 +63,14 @@ export const ScrollReveal = memo(function ScrollReveal({
     return () => {
       observer?.unobserve(element)
     }
-  }, [isClient, once, threshold])
+  }, [isClient, reducedMotion, once, threshold])
 
   // Define animation variants based on direction
   const variants = {
     hidden: {
       opacity: 0,
-      x: direction === "left" ? -50 : direction === "right" ? 50 : 0,
-      y: direction === "up" ? 50 : direction === "down" ? -50 : 0,
+      x: direction === "left" ? -8 : direction === "right" ? 8 : 0,
+      y: direction === "up" ? 8 : direction === "down" ? -8 : 0,
     },
     visible: {
       opacity: 1,
@@ -78,13 +79,13 @@ export const ScrollReveal = memo(function ScrollReveal({
       transition: {
         duration,
         delay,
-        ease: "easeOut" as const,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   }
 
   // If not yet client-side, render without animation
-  if (!isClient) {
+  if (!isClient || reducedMotion) {
     return <div className={className}>{children}</div>
   }
 
@@ -121,9 +122,10 @@ export const StaggeredContainer = memo(function StaggeredContainer({
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
   const isClient = useIsClient()
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
-    if (!isClient || !ref.current) return
+    if (!isClient || reducedMotion || !ref.current) return
     const element = ref.current
 
     let observer: IntersectionObserver | null = null
@@ -153,7 +155,7 @@ export const StaggeredContainer = memo(function StaggeredContainer({
     return () => {
       observer?.unobserve(element)
     }
-  }, [isClient, once, threshold])
+  }, [isClient, reducedMotion, once, threshold])
 
   const containerVariants = {
     hidden: {},
@@ -166,7 +168,7 @@ export const StaggeredContainer = memo(function StaggeredContainer({
   }
 
   // If not yet mounted, render without animation
-  if (!isClient) {
+  if (!isClient || reducedMotion) {
     return <div className={cn("flex flex-col", className)}>{children}</div>
   }
 
@@ -197,8 +199,8 @@ export const StaggerItem = memo(function StaggerItem({
   const itemVariants = {
     hidden: {
       opacity: 0,
-      x: direction === "left" ? -20 : direction === "right" ? 20 : 0,
-      y: direction === "up" ? 20 : direction === "down" ? -20 : 0,
+      x: direction === "left" ? -8 : direction === "right" ? 8 : 0,
+      y: direction === "up" ? 8 : direction === "down" ? -8 : 0,
     },
     visible: {
       opacity: 1,
@@ -206,7 +208,7 @@ export const StaggerItem = memo(function StaggerItem({
       y: 0,
       transition: {
         duration,
-        ease: "easeOut" as const,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   }

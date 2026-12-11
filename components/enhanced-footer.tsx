@@ -2,182 +2,142 @@
 
 import type React from "react"
 
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Mail, ArrowUp, MapPin, Phone, Calendar } from "lucide-react"
 import { siGithub } from "simple-icons"
 import { ThemePreview } from "@/components/theme-preview"
 import { Tooltip } from "@/components/ui/animated-tooltip"
 import Image from "next/image"
-import { useLenis } from "@/components/smooth-scroll-provider"
 
 export default function EnhancedFooter() {
-  const lenis = useLenis()
-
-  const scrollToTop = () => {
-    if (lenis) {
-      lenis.scrollTo(0, { lerp: 0.05 })
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-    }
-  }
-
   const currentYear = new Date().getFullYear()
 
   return (
     <footer
       id="contact"
-      className="relative bg-muted/30 backdrop-blur-sm border-t border-border/30 pt-12 sm:pt-16 pb-8 shadow-lg"
+      className="border-t border-border bg-card py-12"
     >
-      <div className="container mx-auto px-4 py-8 sm:py-12">
+      <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="font-bold text-xl mb-4 text-foreground">Soumya Singh</div>
-              <p className="text-foreground/80 mb-6 font-medium">
-                Web Developer specializing in Next.js, learning ML and DevOps.
-              </p>
+            <div className="mb-4 text-xl font-medium">Soumya Singh</div>
+            <p className="text-secondary-text mb-6 font-medium">
+              Web Developer specializing in Next.js, learning ML and DevOps.
+            </p>
 
-              <div className="flex flex-wrap gap-3">
-                <SocialButton
-                  icon={
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d={siGithub.path} />
-                    </svg>
-                  }
-                  url="https://github.com/Mentrauz"
-                  label="GitHub"
-                  tooltipContent={
-                    <div className="w-[600px] h-auto">
-                      <Image
-                        src="/github.png"
-                        alt="GitHub Profile"
-                        width={600}
-                        height={400}
-                        className="rounded-lg object-cover w-full h-auto"
-                        style={{ width: "100%", height: "auto" }}
-                      />
-                    </div>
-                  }
-                />
-                <SocialButton
-                  icon={
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg>
-                  }
-                  url="https://www.linkedin.com/in/mentrauz-soumyasingh/"
-                  label="LinkedIn"
-                  tooltipContent={
-                    <div className="w-[500px] h-auto">
-                      <Image
-                        src="/linkedin.png"
-                        alt="LinkedIn Profile"
-                        width={500}
-                        height={300}
-                        className="rounded-lg object-cover w-full h-auto"
-                        style={{ width: "100%", height: "auto" }}
-                      />
-                    </div>
-                  }
-                />
-                <SocialButton
-                  icon={
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                    </svg>
-                  }
-                  url="https://twitter.com/mentrauz"
-                  label="Twitter"
-                  tooltipContent={
-                    <div className="w-[400px] h-auto">
-                      <Image
-                        src="/twitter.png"
-                        alt="Twitter Profile"
-                        width={400}
-                        height={300}
-                        className="rounded-lg object-cover w-full h-auto"
-                        style={{ width: "100%", height: "auto" }}
-                      />
-                    </div>
-                  }
-                />
-                <SocialButton
-                  icon={<Mail className="h-5 w-5" />}
-                  url="mailto:11soumyasingh2@gmail.com"
-                  label="Email"
-                />
-              </div>
-            </motion.div>
+            <div className="flex flex-wrap gap-3">
+              <SocialButton
+                icon={
+                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d={siGithub.path} />
+                  </svg>
+                }
+                url="https://github.com/Mentrauz"
+                label="GitHub"
+                tooltipContent={
+                  <div className="w-[600px] h-auto">
+                    <Image
+                      src="/github.png"
+                      alt="GitHub Profile"
+                      width={600}
+                      height={400}
+                      className="rounded-lg object-cover w-full h-auto"
+                      style={{ width: "100%", height: "auto" }}
+                    />
+                  </div>
+                }
+              />
+              <SocialButton
+                icon={
+                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                }
+                url="https://www.linkedin.com/in/mentrauz-soumyasingh/"
+                label="LinkedIn"
+                tooltipContent={
+                  <div className="w-[500px] h-auto">
+                    <Image
+                      src="/linkedin.png"
+                      alt="LinkedIn Profile"
+                      width={500}
+                      height={300}
+                      className="rounded-lg object-cover w-full h-auto"
+                      style={{ width: "100%", height: "auto" }}
+                    />
+                  </div>
+                }
+              />
+              <SocialButton
+                icon={
+                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                }
+                url="https://twitter.com/mentrauz"
+                label="Twitter"
+                tooltipContent={
+                  <div className="w-[400px] h-auto">
+                    <Image
+                      src="/twitter.png"
+                      alt="Twitter Profile"
+                      width={400}
+                      height={300}
+                      className="rounded-lg object-cover w-full h-auto"
+                      style={{ width: "100%", height: "auto" }}
+                    />
+                  </div>
+                }
+              />
+              <SocialButton
+                icon={<Mail className="h-5 w-5" />}
+                url="mailto:11soumyasingh2@gmail.com"
+                label="Email"
+              />
+            </div>
           </div>
 
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <h3 className="font-semibold mb-4 text-foreground">Quick Links</h3>
-              <ul className="space-y-2">
-                <FooterLink href="#" label="Home" />
-                <FooterLink href="#skills" label="Skills" />
-                <FooterLink href="#experience" label="Experience" />
-                <FooterLink href="#projects" label="Projects" />
-                <FooterLink href="#education" label="Education" />
-                <FooterLink href="#contact" label="Contact" />
-              </ul>
-            </motion.div>
+            <h3 className="font-semibold mb-4 text-foreground">Quick Links</h3>
+            <ul className="space-y-2">
+              <FooterLink href="#home" label="Home" />
+              <FooterLink href="#skills" label="Skills" />
+              <FooterLink href="#experience" label="Experience" />
+              <FooterLink href="#projects" label="Projects" />
+              <FooterLink href="#education" label="Education" />
+              <FooterLink href="#contact" label="Contact" />
+            </ul>
           </div>
 
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <h3 className="font-semibold mb-4 text-foreground">Contact Info</h3>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-foreground/80">
-                  <Mail className="h-4 w-4 shrink-0 text-primary" />
-                  <span className="min-w-0 break-all font-medium">11soumyasingh2@gmail.com</span>
-                </li>
-                <li className="flex items-center gap-3 text-foreground/80">
-                  <Phone className="h-4 w-4 shrink-0 text-primary" />
-                  <span className="font-medium">+91 9641564644</span>
-                </li>
-                <li className="flex items-center gap-3 text-foreground/80">
-                  <MapPin className="h-4 w-4 shrink-0 text-primary" />
-                  <span className="font-medium">Bengaluru, India</span>
-                </li>
-                <li className="flex items-center gap-3 text-foreground/80">
-                  <Calendar className="h-4 w-4 shrink-0 text-primary" />
-                  <span className="font-medium">Available for projects</span>
-                </li>
-              </ul>
-            </motion.div>
+            <h3 className="font-semibold mb-4 text-foreground">Contact Info</h3>
+            <ul className="space-y-3">
+              <li className="flex items-center gap-3 text-secondary-text">
+                <Mail className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 break-all font-medium">11soumyasingh2@gmail.com</span>
+              </li>
+              <li className="flex items-center gap-3 text-secondary-text">
+                <Phone className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="font-medium">+91 9641564644</span>
+              </li>
+              <li className="flex items-center gap-3 text-secondary-text">
+                <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="font-medium">Bengaluru, India</span>
+              </li>
+              <li className="flex items-center gap-3 text-secondary-text">
+                <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="font-medium">Available for projects</span>
+              </li>
+            </ul>
           </div>
 
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <ThemePreview />
-            </motion.div>
+            <ThemePreview />
           </div>
         </div>
 
         <div className="border-t border-border/30 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <div className="text-sm text-foreground/80 mb-4 md:mb-0 font-medium">
+          <div className="text-sm text-secondary-text mb-4 md:mb-0 font-medium">
             © {currentYear} Soumya Singh. All rights reserved.
           </div>
 
@@ -185,11 +145,9 @@ export default function EnhancedFooter() {
             <Button
               variant="outline"
               size="icon"
-              className="rounded-full border-border/50 bg-background/50 hover:bg-background/70 text-foreground shadow-md hover:shadow-lg transition-all duration-200"
-              onClick={scrollToTop}
-              aria-label="Scroll to top"
+              asChild
             >
-              <ArrowUp className="h-4 w-4" />
+              <a href="#home" aria-label="Scroll to top"><ArrowUp aria-hidden="true" /></a>
             </Button>
           </div>
         </div>
@@ -211,7 +169,6 @@ function SocialButton({ icon, url, label, tooltipContent }: SocialButtonProps) {
       variant="outline"
       size="icon"
       asChild
-      className="rounded-full border-border/50 bg-background/50 hover:bg-primary hover:text-primary-foreground hover:border-primary/50 text-foreground shadow-md hover:shadow-lg transition-all duration-300"
     >
       <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
         {icon}
@@ -236,32 +193,11 @@ interface FooterLinkProps {
 }
 
 function FooterLink({ href, label }: FooterLinkProps) {
-  const lenis = useLenis()
-
   return (
     <li>
       <a
         href={href}
-        className="text-foreground/80 hover:text-primary transition-colors duration-200 inline-block font-medium hover:underline"
-        onClick={(e) => {
-          e.preventDefault()
-          if (href === "#") {
-            if (lenis) {
-              lenis.scrollTo(0, { lerp: 0.05 })
-            } else {
-              window.scrollTo({ top: 0, behavior: "smooth" })
-            }
-          } else {
-            const target = document.querySelector(href)
-            if (target) {
-              if (lenis) {
-                lenis.scrollTo(target as HTMLElement, { offset: 0, lerp: 0.05 })
-              } else {
-                target.scrollIntoView({ behavior: "smooth" })
-              }
-            }
-          }
-        }}
+        className="text-secondary-text hover:text-primary transition-colors duration-200 inline-block font-medium hover:underline"
       >
         {label}
       </a>

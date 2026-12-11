@@ -8,8 +8,6 @@ import GitHubActivity from "@/components/github-activity"
 import Education from "@/components/education"
 import Testimonials from "@/components/testimonials"
 import EnhancedFooter from "@/components/enhanced-footer"
-import FloatingNav from "@/components/floating-nav"
-import ScrollProgress from "@/components/scroll-progress"
 import { ErrorBoundary } from "@/components/error-boundary"
 import { SectionFallback } from "@/components/section-fallback"
 import { HeroSkeleton } from "@/components/skeletons/hero-skeleton"
@@ -21,8 +19,6 @@ import { SkillsSkeleton } from "@/components/skeletons/skills-skeleton"
 export default function Home() {
   return (
     <main className="min-h-screen bg-background pt-16">
-      <ScrollProgress />
-      <FloatingNav />
 
       <ErrorBoundary fallback={<SectionFallback title="Hero" />}>
         <Suspense fallback={<HeroSkeleton />}>

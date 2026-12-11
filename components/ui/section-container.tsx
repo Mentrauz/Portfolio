@@ -22,7 +22,7 @@ export function SectionContainer({
   return (
     <Component
       id={id}
-      className={cn("relative py-16 md:py-24", fullWidth ? "w-full" : "container mx-auto px-4", className)}
+      className={cn("relative py-14 md:py-20", fullWidth ? "w-full" : "container", className)}
       style={style}
       {...props}
     >
@@ -43,21 +43,20 @@ interface SectionHeaderProps {
 export function SectionHeader({
   title,
   subtitle,
-  align = "center",
+  align = "left",
   titleClassName,
   subtitleClassName,
-  decorative = true,
+  decorative = false,
 }: SectionHeaderProps) {
   return (
-    <div className={cn("mb-12", align === "center" && "flex flex-col items-center")}>
-      <h2 
+    <div className={cn("mb-5 md:mb-6", align === "center" && "text-center", align === "right" && "text-right")}>
+      <h2
         className={cn(
-          "text-3xl md:text-4xl lg:text-5xl font-bold relative inline-block pb-3 mb-4",
-          "text-primary transition-colors duration-300",
+          "text-3xl font-medium tracking-tight text-foreground md:text-4xl",
           titleClassName
         )}
         style={{
-          borderBottom: decorative ? "3px solid currentColor" : undefined,
+          borderBottom: decorative ? "1px solid hsl(var(--border))" : undefined,
         }}
       >
         {title}
@@ -65,8 +64,8 @@ export function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            "text-base md:text-lg text-muted-foreground",
-            align === "center" ? "max-w-3xl text-center" : "max-w-3xl",
+            "mt-3 text-base md:text-lg text-secondary-text",
+            align === "center" ? "mx-auto max-w-3xl" : "max-w-3xl",
             subtitleClassName,
           )}
         >

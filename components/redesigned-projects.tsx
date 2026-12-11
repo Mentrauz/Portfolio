@@ -1,22 +1,22 @@
 "use client"
 
 import { useState, useRef, type ReactNode } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { SectionContainer, SectionHeader } from "@/components/ui/section-container"
-import { ScrollReveal } from "@/components/ui/scroll-reveal"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { useToast } from "@/components/ui/use-toast"
-import { cn } from "@/lib/utils"
 import { useIsClient } from "@/hooks/use-is-client"
 import { ErrorBoundary } from "@/components/error-boundary"
 import {
   ExternalLink,
-  Calendar,
-  Users,
+  ArrowDown,
+  FileInput,
+  ScanLine,
+  GitBranch,
+  FileCheck,
   ChevronRight as ChevronIcon,
   X,
 } from "lucide-react"
@@ -100,13 +100,11 @@ const projects: Project[] = [
     id: 3,
     title: "Frontend Demo",
     category: "web",
-    description: "A frontend demo",
+    description: "A responsive component showcase built with React, Next.js, and Tailwind CSS.",
     longDescription:
       "A frontend demo showcasing the power of React, Next.js, and Tailwind CSS",
     technologies: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Shadcn UI"],
-    imageUrl: "/uix.png",
     demoUrl: "https://simple-frontend-liart.vercel.app/",
-    githubUrl: "#",
     featured: false,
     completed: "October 2024",
     teamSize: 1,
@@ -217,6 +215,7 @@ export default function RedesignedProjects({ activity }: { activity?: ReactNode 
   const { toast } = useToast()
   const isClient = useIsClient()
   const scrollRef = useRef<HTMLDivElement>(null)
+  const projectTrigger = useRef<HTMLButtonElement>(null)
 
   const handleDemoClick = (url: string) => {
     if (!isClient) return
@@ -229,52 +228,39 @@ export default function RedesignedProjects({ activity }: { activity?: ReactNode 
   }
 
   return (
-    <SectionContainer id="projects" className="relative">
-      {/* Background decorative elements - improved for light mode */}
-      <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-gradient-to-br from-primary/10 to-primary/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-gradient-to-br from-primary/10 to-primary/5 rounded-full blur-3xl -z-10" />
+    <SectionContainer id="projects">
+      <SectionHeader title="Projects" />
 
-      <SectionHeader
-        title="Project Portfolio"
-      />
-
-      <ScrollReveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {projects.map((project, index) => (
-              <ErrorBoundary key={project.id}>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <ProjectCard
-                    project={project}
-                    onSelect={() => {
-                      setSelectedProject(project)
-                      setIsDialogOpen(true)
-                    }}
-                  />
-                </motion.div>
-              </ErrorBoundary>
-            ))}
-          </AnimatePresence>
-        </div>
-      </ScrollReveal>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        {projects.map((project) => (
+          <ErrorBoundary key={project.id}>
+            <ProjectCard
+              project={project}
+              onSelect={(trigger) => {
+                projectTrigger.current = trigger
+                setSelectedProject(project)
+                setIsDialogOpen(true)
+              }}
+            />
+          </ErrorBoundary>
+        ))}
+      </div>
 
       {activity}
 
       {/* Project details dialog - improved for light mode */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90svh] overflow-hidden p-0 w-[calc(100vw-1rem)] sm:w-[95vw] bg-background/95 backdrop-blur-sm border-border/50 shadow-xl [&>button]:hidden">
+        <DialogContent onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          projectTrigger.current?.focus()
+        }} className="max-w-4xl max-h-[90svh] overflow-hidden p-0 w-[calc(100vw-1rem)] sm:w-[95vw] bg-card border-border [&>button]:hidden">
           {selectedProject && (
             <div className="flex flex-col h-full max-h-[90svh]">
               <DialogHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-2 border-b border-border/20">
                 <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap gap-2 items-center mb-2">
-                      <Badge className="bg-primary/15 text-primary border-primary/30 font-medium">
+                      <Badge className="bg-muted text-secondary-text border-border font-medium">
                         {selectedProject.category === "ai"
                           ? "AI & Machine Learning"
                           : selectedProject.category === "web"
@@ -324,7 +310,6 @@ export default function RedesignedProjects({ activity }: { activity?: ReactNode 
                   ref={scrollRef}
                   data-lenis-prevent
                   className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90svh-220px)] sm:max-h-[calc(90svh-200px)] overscroll-contain touch-pan-y custom-scrollbar"
-                  style={{ scrollBehavior: 'smooth' }}
                   onWheel={(e) => {
                     // Prevent scroll from bubbling to parent
                     e.stopPropagation()
@@ -433,82 +418,68 @@ export default function RedesignedProjects({ activity }: { activity?: ReactNode 
 
 interface ProjectCardProps {
   project: Project
-  onSelect: () => void
+  onSelect: (trigger: HTMLButtonElement) => void
+}
+
+const invoiceWorkflow = [
+  { label: "Structured input", icon: FileInput },
+  { label: "AI extraction", icon: ScanLine },
+  { label: "AI classification", icon: ScanLine },
+  { label: "Condition", icon: GitBranch },
+  { label: "Final report", icon: FileCheck },
+]
+
+function InvoiceWorkflow() {
+  return (
+    <figure className="mt-auto border-t border-border bg-muted p-4 sm:p-6">
+      <figcaption className="text-sm font-medium">Invoice compliance screening</figcaption>
+      <p className="mt-1 text-xs text-secondary-text">AgentHUB workflow template</p>
+      <ol className="mt-4 grid gap-1">
+        {invoiceWorkflow.map(({ label, icon: Icon }, index) => (
+          <li key={label}>
+            {index > 0 && <ArrowDown className="mx-4 mb-1 size-3 text-muted-foreground" aria-hidden="true" />}
+            <div className={`flex items-center gap-3 rounded-lg border bg-card px-3 py-2 text-sm ${label === "Condition" ? "border-primary/60" : "border-border"}`}>
+              <Icon className={`size-4 shrink-0 ${label === "Condition" ? "text-primary" : "text-muted-foreground"}`} strokeWidth={1.5} aria-hidden="true" />
+              {label}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )
 }
 
 function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
-    <Card
-      className="relative overflow-hidden h-full bg-card/80 backdrop-blur-sm border border-border/50 shadow-md hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:border-primary/20 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      onClick={onSelect}
-      role="button"
-      tabIndex={0}
-      aria-label={`View details for ${project.title}`}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault()
-          onSelect()
-        }
-      }}
-    >
-      <CardContent className="flex h-full flex-col p-6 bg-card/50">
-        <div className="flex items-center gap-2 mb-3">
-          <Badge
-            className={cn(
-              "px-3 py-1 text-xs font-medium rounded-full",
-              project.category === "web"
-                ? "bg-blue-500/20 text-blue-500 border-blue-500/30"
-                : project.category === "ai"
-                  ? "bg-purple-500/20 text-purple-500 border-purple-500/30"
-                  : "bg-green-500/20 text-green-500 border-green-500/30"
-            )}
+    <Card className={`relative flex h-full flex-col overflow-hidden transition-colors hover:border-muted-foreground ${project.featured ? "" : "lg:col-span-2"}`}>
+      <CardContent className="flex flex-col gap-3 p-6">
+        <p className="font-mono text-xs text-muted-foreground">{project.category === "ai" ? "AI & machine learning" : "Web development"}</p>
+        <h3 className="text-lg font-medium leading-snug">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={(event) => onSelect(event.currentTarget)}
+            className="flex w-full items-start justify-between gap-3 text-left transition-colors hover:text-primary focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
           >
-            {project.category === "ai"
-              ? "AI & ML"
-              : project.category === "web"
-                ? "Web Dev"
-                : project.category === "data"
-                  ? "Data Science"
-                  : project.category === "audio"
-                    ? "Audio"
-                    : "Research"}
-          </Badge>
-        </div>
-
-        <h3 className="text-base sm:text-lg font-semibold mb-2 text-foreground flex items-start gap-2 group-hover:text-primary transition-colors">
-          {project.title}
-          <ChevronIcon className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
+            {project.title}
+            <ChevronIcon className="mt-1 size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+          </button>
         </h3>
-
-        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{project.description}</p>
-
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.technologies.slice(0, 4).map((tech, i) => (
-            <Badge key={i} variant="secondary" className="text-xs bg-muted/60 text-foreground/80 border-none">
-              {tech}
-            </Badge>
-          ))}
-          {project.technologies.length > 4 && (
-            <Badge variant="secondary" className="text-xs bg-muted/60 text-foreground/80 border-none">
-              +{project.technologies.length - 4} more
-            </Badge>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-2 text-xs text-muted-foreground mt-auto sm:flex-row sm:justify-between sm:items-center">
-          <div className="flex min-w-0 items-center gap-1">
-            <Calendar className="h-3 w-3" />
-            <span className="break-words">{project.completed}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Users className="h-3 w-3" />
-            <span>Team: {project.teamSize}</span>
-          </div>
-        </div>
+        <p className="text-sm leading-relaxed text-secondary-text">{project.description}</p>
+        <p className="font-mono text-xs leading-relaxed text-muted-foreground">{project.technologies.slice(0, 4).join(" · ")}</p>
+        <p className="font-mono text-xs tabular-nums text-muted-foreground">{project.completed} · {project.teamSize === 1 ? "Solo project" : `${project.teamSize} collaborators`}</p>
       </CardContent>
-
-      {/* Bottom gradient accent */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] gradient-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+      {project.id === 8 && <InvoiceWorkflow />}
+      {project.id === 1 && (
+        <div className="flex flex-1 flex-col justify-center border-t border-border bg-muted p-6">
+          <p className="mb-3 text-sm font-medium">Payroll workflows</p>
+          <ul className="divide-y divide-border text-sm text-secondary-text">
+            <li className="py-3">Natural-language payroll lookup</li>
+            <li className="py-3">Employee onboarding and verification</li>
+            <li className="py-3">Compliance, reporting, and approvals</li>
+          </ul>
+        </div>
+      )}
     </Card>
   )
 }

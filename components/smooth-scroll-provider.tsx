@@ -1,19 +1,21 @@
 "use client"
 
 import type React from "react"
-import { ReactLenis, useLenis as useOriginalLenis } from "lenis/react"
-import type Lenis from "lenis"
+import { ReactLenis } from "lenis/react"
+import { MotionConfig, useReducedMotion } from "framer-motion"
 import "lenis/dist/lenis.css"
-
-export function useLenis(): Lenis | null | undefined {
-  return useOriginalLenis() as Lenis | null | undefined
-}
 
 type SmoothScrollProviderProps = {
   children: React.ReactNode
 }
 
 export default function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const reducedMotion = useReducedMotion()
+
+  if (reducedMotion) {
+    return <MotionConfig reducedMotion="always">{children}</MotionConfig>
+  }
+
   // Use the official React wrapper from Lenis which handles React 18 Strict Mode,
   // resize observers, and RAF loops automatically and correctly.
   return (

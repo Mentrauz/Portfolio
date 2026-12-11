@@ -10,6 +10,8 @@ const config = {
     "./src/**/*.{ts,tsx}",
     "*.{js,ts,jsx,tsx,mdx}",
   ],
+  // ThemeProvider and the accent swatches apply these classes at runtime.
+  safelist: ["theme-default", "theme-ocean", "theme-forest", "theme-sunset", "theme-lavender", "theme-monochrome"],
   prefix: "",
   theme: {
     container: {
@@ -54,16 +56,7 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Custom color palette
-        "happy-hearts": "#d6665d",
-        "bite-tongue": "#dd796b",
-        "copper-coin": "#dd845b",
-        "golden-nugget": "#db8b40",
-        "packing-paper": "#b99b61",
-        succulent: "#8fa781",
-        estragon: "#a7ad77",
-        motherland: "#beb26c",
-        luxurious: "#d4b35f",
+        "secondary-text": "hsl(var(--secondary-text))",
       },
       borderRadius: {
         lg: "var(--radius)",

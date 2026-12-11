@@ -1,143 +1,45 @@
-"use client"
-import { SectionContainer, SectionHeader } from "@/components/ui/section-container"
-import { ScrollReveal, StaggeredContainer, StaggerItem } from "@/components/ui/scroll-reveal"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Download, Award, Briefcase, GraduationCap, Heart, ExternalLink } from "lucide-react"
 import Image from "next/image"
-import { motion } from "framer-motion"
+import { Download, ExternalLink } from "lucide-react"
+import { SectionContainer, SectionHeader } from "@/components/ui/section-container"
+import { Button } from "@/components/ui/button"
 
 export default function AboutSection() {
-  const handleDownloadResume = () => {
-    const link = document.createElement('a')
-    link.href = '/CV.pdf'
-    link.download = 'Soumya_Singh_Resume.pdf'
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   return (
-    <SectionContainer id="about" className="relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-3xl -z-10" />
+    <SectionContainer id="about" className="pt-10 md:pt-12">
+      <SectionHeader title="About" />
 
-      <SectionHeader
-        title="About Me"
-      />
-
-      <div className="grid md:grid-cols-2 gap-10 md:gap-12 items-center">
-        <ScrollReveal>
-          <div className="relative z-10 mx-auto w-full max-w-sm sm:max-w-md md:max-w-none">
-            <div className="relative z-20 h-[420px] sm:h-[560px] lg:h-[750px] rounded-lg overflow-hidden border border-white/10 shadow-xl">
-              <Image
-                src="/hello.jpg"
-                alt="Profile photo"
-                width={1418}
-                height={3072}
-                className="w-full h-full object-cover object-[center_55%] transition-transform duration-700 hover:scale-105"
-                priority
-                sizes="(max-width: 768px) 100vw, 600px"
-              />
-
-              {/* Add an overlay with a subtle gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end">
-                <div className="p-4 text-white">
-                  <p className="font-medium">Soumya Singh</p>
-                  <p className="text-sm text-white/80">Web Developer & AI Enthusiast</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Decorative elements */}
-            <div className="absolute top-3 -left-3 w-full h-full border-2 border-primary/50 rounded-lg z-10 sm:top-4 sm:-left-4" />
-            <div className="absolute -bottom-3 -right-3 w-full h-full bg-gradient-to-br from-primary/20 to-transparent rounded-lg z-10 sm:-bottom-4 sm:-right-4" />
-
-            {/* Experience counter - moved from top to bottom */}
-            <motion.div
-              whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
-              className="absolute -bottom-5 right-3 shadow-lg backdrop-blur-sm bg-background/80 border border-white/10 rounded-lg overflow-hidden z-30 lg:-right-16 xl:-right-24"
-            >
-              <Card className="border-none bg-transparent">
-                <CardContent className="p-4">
-                  <div className="flex items-center gap-2">
-                    <Award className="h-5 w-5 text-primary" />
-                    <div>
-                      <div className="text-xs text-muted-foreground">Status</div>
-                      <div className="text-sm font-bold text-primary">Open to Work</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-16">
+        <div className="max-w-prose space-y-4 text-secondary-text">
+          <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+            Open to work
+          </p>
+          <p>
+            I&apos;m a web developer, AI enthusiast, and community organizer based in Bengaluru. I completed my
+            B.Tech in Computer Science and Engineering at Marwadi University in February 2026.
+          </p>
+          <p>
+            I work with Next.js and open-source tools, and I&apos;ve led technical and STEM education initiatives
+            through community programs.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-3">
+            <Button asChild>
+              <a href="/CV.pdf" download="Soumya_Singh_Resume.pdf">
+                <Download aria-hidden="true" /> Download résumé
+              </a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="https://www.linkedin.com/in/mentrauz-soumyasingh/" target="_blank" rel="noopener noreferrer">
+                LinkedIn <ExternalLink aria-hidden="true" />
+              </a>
+            </Button>
           </div>
-        </ScrollReveal>
+        </div>
 
-        <div className="relative z-20">
-          <StaggeredContainer>
-            <StaggerItem>
-              <h3 className="text-2xl font-bold mb-4">Web Developer & AI Enthusiast</h3>
-            </StaggerItem>
-
-            <StaggerItem>
-              <p className="text-muted-foreground mb-6">
-                I&apos;m a Web Developer, AI enthusiast and community organizer based in Bengaluru. I completed my
-                B.Tech in Computer Science and Engineering at Marwadi University, Rajkot, in February 2026, and I
-                specialize in Next.js web development and open-source tools for impactful, equitable social change.
-              </p>
-            </StaggerItem>
-
-            <StaggerItem>
-              <p className="text-muted-foreground mb-6">
-                My work spans from developing high-quality web applications to creating community-focused
-                programs that have positively impacted many people.
-              </p>
-            </StaggerItem>
-
-            <StaggerItem>
-              <div className="flex flex-wrap gap-3 mb-8">
-                <Badge className="px-3 py-1.5 bg-blue-500/20 text-blue-500 border-blue-500/30 hover:bg-blue-500/30 transition-colors">
-                  <Briefcase className="h-3.5 w-3.5 mr-1" />
-                  Technical Leadership
-                </Badge>
-                <Badge className="px-3 py-1.5 bg-purple-500/20 text-purple-500 border-purple-500/30 hover:bg-purple-500/30 transition-colors">
-                  <GraduationCap className="h-3.5 w-3.5 mr-1" />
-                  STEM Education
-                </Badge>
-                <Badge className="px-3 py-1.5 bg-green-500/20 text-green-500 border-green-500/30 hover:bg-green-500/30 transition-colors">
-                  <Heart className="h-3.5 w-3.5 mr-1" />
-                  Community Building
-                </Badge>
-              </div>
-            </StaggerItem>
-
-            <StaggerItem>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button 
-                  onClick={handleDownloadResume}
-                  className="gap-2 group shadow-lg hover:shadow-primary/20 transition-all duration-300"
-                >
-                  <Download className="h-4 w-4 group-hover:animate-bounce" />
-                  Download Resume
-                </Button>
-                <Button variant="outline" className="gap-2 group" asChild>
-                  <a
-                    href="https://www.linkedin.com/in/mentrauz-soumyasingh/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>View LinkedIn</span>
-                    <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </a>
-                </Button>
-              </div>
-            </StaggerItem>
-          </StaggeredContainer>
+        <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-border bg-card">
+          <Image src="/hello.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 440px" className="object-cover object-center" />
         </div>
       </div>
     </SectionContainer>
   )
 }
-
