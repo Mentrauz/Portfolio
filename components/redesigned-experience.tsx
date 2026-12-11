@@ -270,8 +270,8 @@ export default function RedesignedExperience() {
                                   experience.type === "work"
                                     ? "bg-primary/20 text-primary border-primary/30"
                                     : experience.type === "research"
-                                      ? "bg-secondary/20 text-secondary border-secondary/30"
-                                      : "bg-accent/20 text-accent border-accent/30"
+                                      ? "bg-muted text-foreground border-border hover:bg-muted"
+                                      : "bg-muted text-foreground border-border hover:bg-muted"
                                 )}
                               >
                                 {experience.type === "work" ? (
