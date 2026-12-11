@@ -75,15 +75,25 @@ export default async function GitHubActivity() {
               </svg>
               GitHub Activity
             </h3>
-            <a
-              href={`https://github.com/${GITHUB_USERNAME}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-primary"
-            >
-              @{GITHUB_USERNAME}
-              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-            </a>
+            <div>
+              <a
+                href="https://github.com/Mentrauz?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                View More Projects
+              </a>
+              <a
+                href="https://github.com/Mentrauz?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit GitHub profile"
+                className="ml-3 inline-flex align-middle text-muted-foreground transition-colors hover:text-primary"
+              >
+                <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           {/* Stats sit beside the graph on wide screens, which also keeps the cells from growing oversized */}
