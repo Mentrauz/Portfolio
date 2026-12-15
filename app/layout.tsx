@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://soumyasingh.site'),
+  metadataBase: new URL('https://portfolio-mentrauzs-projects.vercel.app'),
   title: "Soumya Singh | AI Enthusiast & Web Developer",
   description:
     "Portfolio of Soumya Singh, a Bengaluru-based web developer specializing in Next.js and learning ML and DevOps.",
@@ -42,25 +42,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://soumyasingh.site',
+    url: 'https://portfolio-mentrauzs-projects.vercel.app',
     siteName: 'Soumya Singh Portfolio',
     title: 'Soumya Singh | AI Enthusiast & Web Developer',
     description: 'Portfolio of Soumya Singh, a Bengaluru-based web developer specializing in Next.js and learning ML and DevOps.',
-    images: [
-      {
-        url: '/android-chrome-512x512.png',
-        width: 512,
-        height: 512,
-        alt: 'Soumya Singh Portfolio',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Soumya Singh | AI Enthusiast & Web Developer',
     description: 'Portfolio of Soumya Singh, a Bengaluru-based web developer specializing in Next.js and learning ML and DevOps.',
     creator: '@mentrauz',
-    images: ['/android-chrome-512x512.png'],
   },
 }
 
